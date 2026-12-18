@@ -208,6 +208,10 @@ export const QuakeMode = class {
           }
         );
       }
+
+      // The window was adopted rather than launched (e.g. the extension was
+      // re-enabled after the lock screen), so auto hide must be re-armed here.
+      this._connectFocusWindowHandler();
     }
 
     return this._terminalWindow;
@@ -484,14 +488,7 @@ export const QuakeMode = class {
             }
           );
 
-          this._terminalWindowFocusId = Shell.Global.get().display.connect(
-            "notify::focus-window",
-            (source) => {
-              this._handleHideOnFocusLoss(source).catch((e) =>
-                _log(`*** QuakeTerminal@focus-window - ${e} ***`)
-              );
-            }
-          );
+          this._connectFocusWindowHandler();
 
           resolve(true);
         };
@@ -939,6 +936,28 @@ export const QuakeMode = class {
     }
 
     this._hideTerminalWithAnimationBottomUp();
+  }
+
+  /**
+   * Connects the focus-window handler used by auto hide, once.
+   *
+   * Called both when the terminal is launched and when an existing terminal
+   * window is adopted, so auto hide keeps working after the extension is
+   * re-enabled (e.g. after unlocking the screen).
+   */
+  _connectFocusWindowHandler() {
+    if (this._terminalWindowFocusId) {
+      return;
+    }
+
+    this._terminalWindowFocusId = Shell.Global.get().display.connect(
+      "notify::focus-window",
+      (source) => {
+        this._handleHideOnFocusLoss(source).catch((e) =>
+          _log(`*** QuakeTerminal@focus-window - ${e} ***`)
+        );
+      }
+    );
   }
 
   _handleAlwaysOnTop() {
