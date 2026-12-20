@@ -1,3 +1,11 @@
+## [1.4.2](https://github.com/diegodario88/quake-terminal/compare/v1.4.1...v1.4.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* re-arm auto hide after the lock screen ([#97](https://github.com/diegodario88/quake-terminal/issues/97)) ([f54ebb5](https://github.com/diegodario88/quake-terminal/commit/f54ebb5868e23ac22e6458bb781da13acd619499)), closes [#71](https://github.com/diegodario88/quake-terminal/issues/71)
+* show the terminal on the active workspace and current monitor ([#96](https://github.com/diegodario88/quake-terminal/issues/96)) ([696b293](https://github.com/diegodario88/quake-terminal/commit/696b2933125e2d5f9300ad03aa9eebb0dce2ecbf)), closes [#95](https://github.com/diegodario88/quake-terminal/issues/95) [#43](https://github.com/diegodario88/quake-terminal/issues/43)
+
 ## [1.4.1](https://github.com/diegodario88/quake-terminal/compare/v1.4.0...v1.4.1) (2026-10-25)
 
 
